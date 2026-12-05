@@ -20,7 +20,7 @@ async function loadHub(root, kind, ref, ctx, reopen) {
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 16px">${stages.map((s, i) => `<label class="row small" style="padding:3px 0;gap:8px"><input type="checkbox" data-step="${i}" ${i <= cur ? 'checked' : ''} ${ro ? 'disabled' : ''}> <span style="${i <= cur ? 'color:var(--muted,#667)' : ''}">${esc((STEP_LABEL[kind] || {})[s] || s)}</span>${when[s] && i <= cur ? `<span class="muted" style="margin-left:auto">${shortDate(when[s].slice(0, 10))}</span>` : ''}</label>`).join('')}</div></div>`;
   }
   const t0 = today();
-  box.innerHTML = `${check}<div data-returns></div><div data-cra></div><div data-mailcard></div>
+  box.innerHTML = `${check}<div data-returns></div><div data-mailcard></div>
     <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Notes & follow-ups</h3><button class="btn sm" data-wa>WhatsApp…</button></div>
       <div class="row" style="gap:6px;margin:6px 0;align-items:flex-end"><textarea data-nt rows="2" style="flex:1" placeholder="Call note – what was discussed, amounts quoted, what they will send…" ${ro ? 'disabled' : ''}></textarea>
         <label class="f small" style="width:150px">Follow up on<input type="date" data-nf ${ro ? 'disabled' : ''}></label><button class="btn primary sm" data-nadd ${ro ? 'disabled' : ''}>Add</button></div>
@@ -41,7 +41,6 @@ async function loadHub(root, kind, ref, ctx, reopen) {
   $$('[data-ndone]', box).forEach(c => c.onchange = () => run(async () => { await tc('noteDone', Number(c.dataset.ndone), c.checked); reload(); }));
   if (typeof loadReturnsCard === 'function') loadReturnsCard(box, kind, ref).catch(e => console.error(e));
   if (typeof loadMailCard === 'function') loadMailCard(box, kind, ref).catch(e => console.error(e));
-  if (typeof loadCraCard === 'function') loadCraCard(box, kind, ref, ctx.name || ctx.corp || '', reopen).catch(e => console.error(e));
   $$('[data-ndel]', box).forEach(a => a.onclick = e => { e.preventDefault(); run(async () => { if (!await confirmBox('Delete this note?', 'Delete', true)) return; await tc('noteRemove', Number(a.dataset.ndel)); reload(); }); });
   $('[data-wa]', box).onclick = () => waBox(kind, ref, ctx);
   $('[data-inew]', box).onclick = () => run(() => invoiceBox(null, kind, ref, ctx, reload));
