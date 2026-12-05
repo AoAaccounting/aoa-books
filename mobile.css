@@ -1,0 +1,33 @@
+/* AoA Books on a phone: one column, the menu slides in from the left, windows fill the screen */
+#menubtn{display:none}
+html,body{-webkit-text-size-adjust:100%}
+@media (max-width:820px){
+  html,body{font-size:15px;height:auto;min-height:100%}
+  #app{display:block;height:auto;min-height:100vh}
+  #side{position:fixed;top:0;left:0;bottom:0;width:82vw;max-width:300px;z-index:60;transform:translateX(-105%);transition:transform .22s ease;padding-top:env(safe-area-inset-top);box-shadow:0 0 40px rgba(0,0,0,.35)}
+  body.navopen #side{transform:none}
+  body.navopen::after{content:'';position:fixed;inset:0;background:rgba(7,22,52,.45);z-index:55}
+  #nav a{padding:11px 12px;font-size:15px}
+  #body{display:block}
+  #top{position:sticky;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top)) 10px 8px 52px;min-height:52px;flex-wrap:wrap;gap:6px}
+  #top .co{font-size:14px} #top .sp{display:none} #top .muted, #top .path{display:none}
+  #menubtn{display:flex;position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:45;width:38px;height:38px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-size:20px;align-items:center;justify-content:center}
+  #main{padding:12px 10px calc(70px + env(safe-area-inset-bottom));overflow:visible}
+  h1{font-size:20px}
+  .g2,.g3{grid-template-columns:minmax(0,1fr)} .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{padding:12px;border-radius:12px;margin-bottom:12px}
+  .row{gap:8px}
+  .scroll{max-height:none;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.t{font-size:13px} table.t th{position:static} table.t td{padding:7px 6px}
+  .tabs{overflow-x:auto;flex-wrap:nowrap;max-width:100%} .tab{white-space:nowrap}
+  input,select,textarea{font-size:16px !important} /* stops Safari zooming in on fields */
+  .btn{min-height:36px}
+  .mbg{padding:0;align-items:stretch}
+  .modal,.modal.wide,.modal.narrow{width:100%;min-height:100vh;border-radius:0;padding:calc(12px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}
+  .modal h2{position:sticky;top:0;background:#fff;z-index:2;padding:4px 0}
+  .modal .foot{position:sticky;bottom:0;background:#fff;padding:8px 0;flex-wrap:wrap}
+  .eng{grid-template-columns:minmax(0,1fr)}
+  .hint{font-size:13px}
+  table.mstack tr{display:block;padding:8px 0;border-bottom:1px solid #eef2f8} table.mstack td{display:inline-block;border:0;padding:2px 6px 2px 0;width:auto !important;vertical-align:top} table.mstack td:nth-child(4){display:block}
+  #toast{left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom))}
+}
